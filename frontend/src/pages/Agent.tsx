@@ -217,6 +217,29 @@ export const Agent = () => {
               <span>{authSubmitting ? 'Signing in...' : 'Open Driver Dispatch App'}</span>
             </button>
           </form>
+
+          <div className="mt-5 pt-4 border-t border-[#f0e8dc]">
+            <div className="font-semibold text-xs text-[#762536] flex items-center justify-between mb-2">
+              <span>Demo Driver Credentials</span>
+              <span className="text-[10px] text-[#80766d]">Click to autofill</span>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <button
+                type="button"
+                onClick={() => { setDriverIdentifier('9811044210'); setDriverPin('1234'); }}
+                className="w-full text-left py-1.5 px-2.5 rounded-xl border border-[#e5d8c6] bg-[#faf5ed] hover:border-[#762536] text-xs text-[#342d28] transition"
+              >
+                🚚 <strong>Vikram Singh (Gurugram)</strong>: <span className="font-mono text-[#762536]">9811044210</span> / PIN <span className="font-mono text-[#762536]">1234</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => { setDriverIdentifier('9825077831'); setDriverPin('1234'); }}
+                className="w-full text-left py-1.5 px-2.5 rounded-xl border border-[#e5d8c6] bg-[#faf5ed] hover:border-[#762536] text-xs text-[#342d28] transition"
+              >
+                🚛 <strong>Arjun Patel (Ahmedabad)</strong>: <span className="font-mono text-[#762536]">9825077831</span> / PIN <span className="font-mono text-[#762536]">1234</span>
+              </button>
+            </div>
+          </div>
         </div>
       </main>
     );

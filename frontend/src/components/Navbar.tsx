@@ -81,7 +81,6 @@ export const Navbar = () => {
     { key: 'HOME', label: 'HOME', to: '/' },
     { key: 'SHOPS', label: 'HARDWARE SHOPS', to: '/shops' },
     { key: 'MATERIALS', label: 'MATERIALS', to: '/materials', hasDropdown: true },
-    { key: 'REGISTER', label: 'REGISTER SHOP', to: '/register-shop' },
     { key: 'ORDERS', label: 'TRACK ORDER', to: '/orders' },
     { key: 'PARTNER', label: 'SHOP PORTAL', to: '/partner', authState: shopSession || adminSession ? 'unlocked' : 'locked' },
     { key: 'ADMIN', label: 'ADMIN PANEL', to: '/admin', authState: adminSession ? 'unlocked' : 'locked' },
@@ -92,9 +91,8 @@ export const Navbar = () => {
     if (key === 'HOME') return location.pathname === '/';
     if (key === 'SHOPS') return location.pathname.startsWith('/shops');
     if (key === 'MATERIALS') return location.pathname === '/materials';
-    if (key === 'REGISTER') return location.pathname.startsWith('/register-shop');
     if (key === 'ORDERS') return location.pathname === '/orders';
-    if (key === 'PARTNER') return location.pathname.startsWith('/partner');
+    if (key === 'PARTNER') return location.pathname.startsWith('/partner') || location.pathname.startsWith('/register-shop');
     if (key === 'ADMIN') return location.pathname.startsWith('/admin');
     if (key === 'AGENT') return location.pathname.startsWith('/agent');
     return false;

@@ -21,6 +21,7 @@ import {
   Lock,
   LogOut,
   KeyRound,
+  Eye,
 } from 'lucide-react';
 import { DeliveryAgent, HardwareShop, Order, Product } from '../types';
 import { api } from '../services/api';
@@ -92,6 +93,43 @@ export const Admin = () => {
     deliveryVehicle: 'Store Tata Ace Gold + Loader',
     avgDeliveryMins: '28',
   });
+
+  // Shop Inspector modal state (Material quantities, orders, commission)
+  const [inspectingShop, setInspectingShop] = useState<HardwareShop | null>(null);
+  const [inspectingProducts, setInspectingProducts] = useState<Product[]>([]);
+  const [inspectingOrders, setInspectingOrders] = useState<Order[]>([]);
+  const [inspectingLoading, setInspectingLoading] = useState(false);
+  const [inspectorTab, setInspectorTab] = useState<'inventory' | 'orders' | 'commission'>('inventory');
+
+  const openShopInspector = async (shop: HardwareShop) => {
+    setInspectingShop(shop);
+    setInspectorTab('inventory');
+    setInspectingLoading(true);
+    try {
+      const [prodRes, ordRes] = await Promise.all([
+        api.getProducts(undefined, undefined, shop.id),
+        api.getAllOrders(shop.id, 'admin'),
+      ]);
+      setInspectingProducts(prodRes.products);
+      setInspectingOrders(ordRes);
+    } catch {
+      toast.error('Failed to load shop details');
+    } finally {
+      setInspectingLoading(false);
+    }
+  };
+
+  const handleInspectorStockChange = async (prod: Product, delta: number) => {
+    const nextStock = Math.max(0, prod.stock + delta);
+    try {
+      const updated = await api.updateProduct(prod.id, { stock: nextStock }, 'admin');
+      setInspectingProducts((prev) => prev.map((p) => (p.id === prod.id ? updated : p)));
+      setProducts((prev) => prev.map((p) => (p.id === prod.id ? updated : p)));
+      toast.success(`Updated stock for ${prod.name} (${nextStock} units)`);
+    } catch {
+      toast.error('Failed to update stock');
+    }
+  };
 
   const loadAll = async () => {
     setLoading(true);
@@ -440,6 +478,23 @@ export const Admin = () => {
               <span>{authSubmitting ? 'Verifying...' : 'Unlock Admin Control Tower'}</span>
             </button>
           </form>
+
+          <div className="mt-5 pt-4 border-t border-[#f0e8dc]">
+            <div className="font-semibold text-xs text-[#762536] flex items-center justify-between mb-2">
+              <span>Platform Admin Credentials</span>
+              <span className="text-[10px] text-[#80766d]">Click to autofill</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setAdminEmail('admin@buildfast.in');
+                setAdminPasscode('BuildFast@2026');
+              }}
+              className="w-full text-left py-2 px-3 rounded-xl border border-[#e5d8c6] bg-[#faf5ed] hover:border-[#762536] text-xs text-[#342d28] transition"
+            >
+              🛡️ <strong>Global Admin</strong>: <span className="font-mono text-[#762536]">admin@buildfast.in</span> / <span className="font-mono text-[#762536]">BuildFast@2026</span>
+            </button>
+          </div>
 
           <div className="mt-6 pt-5 border-t border-[#f0e8dc] flex items-center justify-between text-xs text-[#80766d]">
             <span>Hardware store partner?</span>
@@ -962,6 +1017,14 @@ export const Admin = () => {
                           {st}
                         </button>
                       ))}
+                      <button
+                        type="button"
+                        onClick={() => openShopInspector(sh)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#b88a4e] bg-[#faf5ed] px-2.5 py-1 text-[11px] font-bold text-[#762536] hover:bg-[#f2e6d3]"
+                      >
+                        <Eye className="h-3 w-3" />
+                        <span>Inspect Stock &amp; Orders</span>
+                      </button>
                       <Link
                         to={`/partner?shopId=${sh.id}`}
                         className="text-xs font-semibold text-[#762536] hover:underline ml-1"
@@ -1429,6 +1492,272 @@ export const Admin = () => {
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {/* SHOP INSPECTOR MODAL (Stock quantities, store orders, commission breakdown) */}
+      {inspectingShop && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
+          <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl border border-[#e5d8c6] bg-white p-6 shadow-2xl overflow-hidden">
+            {/* Header */}
+            <div className="flex items-start justify-between gap-4 border-b border-[#f0e8dc] pb-4">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#faf5ed] border border-[#e5d4b8] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#762536]">
+                    <Store className="h-3 w-3" />
+                    <span>Store Control Tower</span>
+                  </span>
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                    inspectingShop.status === 'open' ? 'bg-[#f0f6ee] text-[#3b7d3c]' : 'bg-amber-50 text-amber-800'
+                  }`}>
+                    {inspectingShop.status}
+                  </span>
+                </div>
+                <h2 className="bf-serif mt-1 text-2xl font-bold text-[#342d28]">{inspectingShop.name}</h2>
+                <p className="text-xs text-[#73685c] mt-0.5">
+                  Owner: {inspectingShop.ownerName} • {inspectingShop.phone} • {inspectingShop.area}, {inspectingShop.city}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Link
+                  to={`/partner?shopId=${inspectingShop.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#762536] bg-[#faf5ed] px-3.5 py-2 text-xs font-semibold text-[#762536] hover:bg-[#f2e6d3]"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <span>Open in Shop Portal →</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setInspectingShop(null)}
+                  className="h-8 w-8 rounded-full border border-[#e2d8cb] flex items-center justify-center text-[#80766d] hover:bg-neutral-100"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            {/* Inspector Tabs */}
+            <div className="flex items-center gap-2 border-b border-[#f0e8dc] py-3">
+              <button
+                type="button"
+                onClick={() => setInspectorTab('inventory')}
+                className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                  inspectorTab === 'inventory' ? 'bg-[#762536] text-white shadow-xs' : 'bg-[#faf5ed] text-[#4e4238] border border-[#e5d8c6]'
+                }`}
+              >
+                📦 Material Stock ({inspectingProducts.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setInspectorTab('orders')}
+                className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                  inspectorTab === 'orders' ? 'bg-[#762536] text-white shadow-xs' : 'bg-[#faf5ed] text-[#4e4238] border border-[#e5d8c6]'
+                }`}
+              >
+                📋 Store Orders ({inspectingOrders.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setInspectorTab('commission')}
+                className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                  inspectorTab === 'commission' ? 'bg-[#762536] text-white shadow-xs' : 'bg-[#faf5ed] text-[#4e4238] border border-[#e5d8c6]'
+                }`}
+              >
+                💰 Commission &amp; Payout Ledger
+              </button>
+            </div>
+
+            {/* Inspector Body */}
+            <div className="flex-1 overflow-y-auto py-4 space-y-4">
+              {inspectingLoading ? (
+                <div className="py-12 text-center text-xs text-[#80766d] flex items-center justify-center gap-2">
+                  <RefreshCw className="h-4 w-4 animate-spin text-[#762536]" />
+                  <span>Loading store details...</span>
+                </div>
+              ) : inspectorTab === 'inventory' ? (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-xs text-[#73685c]">
+                    <span>Materials currently listed and stocked in <strong>{inspectingShop.name}</strong></span>
+                    <span className="font-semibold">{inspectingProducts.length} Listed Materials</span>
+                  </div>
+                  {inspectingProducts.length === 0 ? (
+                    <div className="rounded-2xl border border-dashed border-[#e2d8cb] p-8 text-center text-xs text-[#80766d]">
+                      No materials currently listed for this shop.
+                    </div>
+                  ) : (
+                    <div className="overflow-x-auto rounded-xl border border-[#eee4d6]">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-[#faf5ed] text-[#73685c] uppercase text-[10px] tracking-wider font-semibold border-b border-[#eee4d6]">
+                          <tr>
+                            <th className="py-2.5 px-3">Material</th>
+                            <th className="py-2.5 px-3">Category</th>
+                            <th className="py-2.5 px-3">Price / Unit</th>
+                            <th className="py-2.5 px-3">Stock Units</th>
+                            <th className="py-2.5 px-3 text-right">Quick Stock Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#f2ece1]">
+                          {inspectingProducts.map((p) => (
+                            <tr key={p.id} className="hover:bg-[#fcfaf7]">
+                              <td className="py-2.5 px-3 font-semibold text-[#342d28]">
+                                <div>{p.name}</div>
+                                <div className="text-[10px] text-[#80766d]">{p.brand} • {p.specBadge}</div>
+                              </td>
+                              <td className="py-2.5 px-3 text-[#5c5045]">{p.category}</td>
+                              <td className="py-2.5 px-3 font-semibold text-[#762536]">
+                                ₹{p.price.toLocaleString('en-IN')}{' '}
+                                <span className="text-[10px] text-[#80766d] font-normal">/{p.unit}</span>
+                              </td>
+                              <td className="py-2.5 px-3">
+                                <span className={`inline-flex rounded-full px-2 py-0.5 text-[10.5px] font-bold ${
+                                  p.stock === 0 ? 'bg-red-50 text-red-700' : p.stock < 50 ? 'bg-amber-50 text-amber-800' : 'bg-[#f0f6ee] text-[#3b7d3c]'
+                                }`}>
+                                  {p.stock} {p.unit}
+                                </span>
+                              </td>
+                              <td className="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
+                                <button
+                                  type="button"
+                                  onClick={() => handleInspectorStockChange(p, 50)}
+                                  className="rounded-lg border border-[#e2d8cb] bg-[#faf5ed] px-2 py-1 text-[11px] font-semibold text-[#762536] hover:border-[#b88a4e]"
+                                >
+                                  +50
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleInspectorStockChange(p, -10)}
+                                  className="rounded-lg border border-[#e2d8cb] bg-white px-2 py-1 text-[11px] font-semibold text-[#5c5045]"
+                                >
+                                  -10
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleInspectorStockChange(p, -p.stock)}
+                                  className="rounded-lg border border-[#e2d8cb] bg-white px-2 py-1 text-[11px] font-semibold text-rose-700"
+                                >
+                                  Mark Out
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              ) : inspectorTab === 'orders' ? (
+                <div className="space-y-3">
+                  <div className="text-xs text-[#73685c]">
+                    Orders fulfilled by <strong>{inspectingShop.name}</strong>
+                  </div>
+                  {inspectingOrders.length === 0 ? (
+                    <div className="rounded-2xl border border-dashed border-[#e2d8cb] p-8 text-center text-xs text-[#80766d]">
+                      No orders placed with this shop yet.
+                    </div>
+                  ) : (
+                    <div className="overflow-x-auto rounded-xl border border-[#eee4d6]">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-[#faf5ed] text-[#73685c] uppercase text-[10px] tracking-wider font-semibold border-b border-[#eee4d6]">
+                          <tr>
+                            <th className="py-2.5 px-3">Order ID &amp; Time</th>
+                            <th className="py-2.5 px-3">Customer &amp; Site</th>
+                            <th className="py-2.5 px-3">Items</th>
+                            <th className="py-2.5 px-3">Total Amount</th>
+                            <th className="py-2.5 px-3">Platform Comm</th>
+                            <th className="py-2.5 px-3">Status</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#f2ece1]">
+                          {inspectingOrders.map((ord) => (
+                            <tr key={ord.id} className="hover:bg-[#fcfaf7]">
+                              <td className="py-2.5 px-3 font-mono font-semibold text-[#762536]">
+                                {ord.id}
+                                <div className="text-[10px] font-sans text-[#80766d]">
+                                  {new Date(ord.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                </div>
+                              </td>
+                              <td className="py-2.5 px-3 text-[#342d28]">
+                                <div className="font-semibold">{ord.customerName}</div>
+                                <div className="text-[10px] text-[#80766d]">{ord.address}</div>
+                              </td>
+                              <td className="py-2.5 px-3 text-[#5c5045]">
+                                {ord.items.map((i) => `${i.product.name} (×${i.quantity})`).join(', ')}
+                              </td>
+                              <td className="py-2.5 px-3 font-bold text-[#342d28]">
+                                ₹{ord.total.toLocaleString('en-IN')}
+                              </td>
+                              <td className="py-2.5 px-3 font-semibold text-[#762536]">
+                                ₹{(ord.platformCommission || Math.round(ord.total * (inspectingShop.commissionRate / 100))).toLocaleString('en-IN')}
+                              </td>
+                              <td className="py-2.5 px-3">
+                                <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                  ord.status === 'delivered' ? 'bg-[#f0f6ee] text-[#3b7d3c]' : 'bg-amber-50 text-amber-800'
+                                }`}>
+                                  {ord.status}
+                                </span>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="rounded-xl border border-[#eee4d6] bg-[#faf5ed] p-3 text-xs">
+                      <div className="text-[10px] uppercase text-[#80766d] font-semibold">Gross Material Sales</div>
+                      <div className="font-bold text-lg text-[#342d28] mt-1">₹{inspectingShop.totalSales.toLocaleString('en-IN')}</div>
+                      <div className="text-[10px] text-[#80766d] mt-0.5">{inspectingShop.totalOrders} total orders</div>
+                    </div>
+                    <div className="rounded-xl border border-[#eee4d6] bg-[#faf5ed] p-3 text-xs">
+                      <div className="text-[10px] uppercase text-[#762536] font-semibold">
+                        BuildFast Commission ({inspectingShop.commissionRate}%)
+                      </div>
+                      <div className="font-bold text-lg text-[#762536] mt-1">
+                        ₹{inspectingShop.totalCommissionEarned.toLocaleString('en-IN')}
+                      </div>
+                      <div className="text-[10px] text-[#762536] mt-0.5">Platform retained revenue</div>
+                    </div>
+                    <div className="rounded-xl border border-[#eee4d6] bg-[#faf5ed] p-3 text-xs">
+                      <div className="text-[10px] uppercase text-[#3b7d3c] font-semibold">Store Net Payout</div>
+                      <div className="font-bold text-lg text-[#3b7d3c] mt-1">
+                        ₹{(inspectingShop.totalSales - inspectingShop.totalCommissionEarned).toLocaleString('en-IN')}
+                      </div>
+                      <div className="text-[10px] text-[#3b7d3c] mt-0.5">Disbursed to shop account</div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl border border-[#e5d4b8] bg-[#fcfaf7] p-4 text-xs space-y-2">
+                    <div className="font-semibold text-[#342d28]">Adjust Platform Commission Rate for this Store:</div>
+                    <div className="flex items-center gap-2">
+                      {[8, 10, 12, 15, 18].map((pct) => (
+                        <button
+                          key={pct}
+                          type="button"
+                          onClick={() => {
+                            handleShopCommission(inspectingShop, pct);
+                            setInspectingShop({ ...inspectingShop, commissionRate: pct });
+                          }}
+                          className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                            inspectingShop.commissionRate === pct
+                              ? 'bg-[#762536] text-white shadow-xs'
+                              : 'border border-[#e5d8c6] bg-white text-[#4e4238]'
+                          }`}
+                        >
+                          {pct}% Commission
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-[11px] text-[#80766d] mt-1">
+                      Platform commission is automatically deducted per order, providing live settlement tracking.
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </main>

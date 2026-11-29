@@ -31,7 +31,7 @@ import { SiteLocationMapPicker } from '../components/SiteLocationMapPicker';
 import { useLocationZone } from '../context/LocationContext';
 import { useAuth } from '../context/AuthContext';
 
-type PartnerTab = 'catalog' | 'orders' | 'onboard';
+type PartnerTab = 'catalog' | 'orders' | 'earnings' | 'onboard';
 
 interface DraftStoreProduct {
   key: string;
@@ -59,7 +59,7 @@ export const Partner = () => {
     (searchParams.get('tab') as PartnerTab) ||
     (location.pathname === '/register-shop' ? 'onboard' : 'catalog');
   const [tab, setTab] = useState<PartnerTab>(
-    ['catalog', 'orders', 'onboard'].includes(initialTab) ? initialTab : 'catalog'
+    ['catalog', 'orders', 'earnings', 'onboard'].includes(initialTab) ? initialTab : 'catalog'
   );
 
   const [ownShop, setOwnShop] = useState<HardwareShop | null>(null);
@@ -135,7 +135,7 @@ export const Partner = () => {
 
   useEffect(() => {
     const t = searchParams.get('tab') as PartnerTab | null;
-    if (t && ['catalog', 'orders', 'onboard'].includes(t)) {
+    if (t && ['catalog', 'orders', 'earnings', 'onboard'].includes(t)) {
       setTab(t);
     } else if (location.pathname === '/register-shop') {
       setTab('onboard');
@@ -804,7 +804,8 @@ export const Partner = () => {
               [
                 { id: 'catalog' as const, label: `My Products & Prices (${shopProducts.length})`, Icon: Tag },
                 { id: 'orders' as const, label: `Live Store Orders (${shopOrders.length})`, Icon: Package },
-                { id: 'onboard' as const, label: 'Onboard New Shop + Products', Icon: Store },
+                { id: 'earnings' as const, label: 'Commission & Net Payouts', Icon: Coins },
+                { id: 'onboard' as const, label: 'Onboard New Store Branch', Icon: Store },
               ].map(({ id, label, Icon }) => (
                 <button
                   key={id}
@@ -921,6 +922,29 @@ export const Partner = () => {
                 <span>{loginSubmitting ? 'Verifying...' : 'Unlock Store Dashboard'}</span>
               </button>
             </form>
+
+            <div className="mt-5 pt-4 border-t border-[#f0e8dc]">
+              <div className="font-semibold text-xs text-[#762536] flex items-center justify-between mb-2">
+                <span>Demo Store Credentials</span>
+                <span className="text-[10px] text-[#80766d]">Click to autofill</span>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setLoginForm({ identifier: '9811422310', pin: '1234' })}
+                  className="w-full text-left py-1.5 px-2.5 rounded-xl border border-[#e5d8c6] bg-[#faf5ed] hover:border-[#762536] text-xs text-[#342d28] transition"
+                >
+                  🏢 <strong>Agarwal Hardware Depot</strong>: <span className="font-mono text-[#762536]">9811422310</span> / PIN <span className="font-mono text-[#762536]">1234</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLoginForm({ identifier: '9810971240', pin: '1234' })}
+                  className="w-full text-left py-1.5 px-2.5 rounded-xl border border-[#e5d8c6] bg-[#faf5ed] hover:border-[#762536] text-xs text-[#342d28] transition"
+                >
+                  🏪 <strong>Sharma Sanitary &amp; Tiles</strong>: <span className="font-mono text-[#762536]">9810971240</span> / PIN <span className="font-mono text-[#762536]">1234</span>
+                </button>
+              </div>
+            </div>
 
             <div className="mt-6 pt-5 border-t border-[#f0e8dc] flex flex-wrap items-center justify-between gap-2 text-xs text-[#80766d]">
               <span>Opening a new hardware supply store?</span>
@@ -1275,6 +1299,182 @@ export const Partner = () => {
                 </div>
               ))
             )}
+          </div>
+        )}
+
+        {/* ============================================================ */}
+        {/* TAB: COMMISSION & PAYOUT LEDGER */}
+        {/* ============================================================ */}
+        {tab === 'earnings' && hasPartnerAccess && currentShop && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#eee5d8] bg-white p-5 shadow-2xs">
+              <div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#faf5ed] border border-[#e5d4b8] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#762536]">
+                  <Coins className="h-3 w-3" />
+                  <span>Shop Financials &amp; Commission Ledger</span>
+                </span>
+                <h2 className="bf-serif mt-1.5 text-2xl font-bold text-[#342d28]">
+                  Earnings &amp; Payout Statement
+                </h2>
+                <p className="text-xs text-[#73685c] mt-0.5">
+                  Real-time transparent breakdown of customer orders, BuildFast marketplace fee ({currentShop.commissionRate}%), and your net bank payouts.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="btn-secondary-subtle inline-flex items-center gap-1.5 rounded-xl border border-[#b88a4e] bg-[#faf5ed] px-3.5 py-2 text-xs font-semibold text-[#762536] hover:bg-[#f2e6d3]"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  <span>Print Statement</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Payout Schedule Alert */}
+            <div className="rounded-2xl border border-[#b8e2b8] bg-[#f0f9f0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#245924]">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-[#3b7d3c] shrink-0" />
+                <div>
+                  <span className="font-bold">Next Automated Payout: Wednesday (Direct NEFT/IMPS)</span>
+                  <div className="text-[11px] text-[#366836]">
+                    Earnings from completed deliveries are aggregated and disbursed directly to your registered bank account every Wednesday.
+                  </div>
+                </div>
+              </div>
+              <span className="inline-flex items-center rounded-full bg-[#3b7d3c] px-2.5 py-1 text-[11px] font-bold text-white uppercase tracking-wider">
+                Payout Active
+              </span>
+            </div>
+
+            {/* Financial KPI Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="rounded-2xl border border-[#eee5d8] bg-white p-5 shadow-2xs">
+                <div className="text-xs font-semibold text-[#80766d] flex items-center justify-between">
+                  <span>Gross Material Sales</span>
+                  <IndianRupee className="h-4 w-4 text-[#342d28]" />
+                </div>
+                <div className="bf-serif mt-2 text-3xl font-bold text-[#342d28]">
+                  ₹{currentShop.totalSales.toLocaleString('en-IN')}
+                </div>
+                <div className="mt-1 text-[11px] text-[#73685c]">
+                  Total value of materials sold
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#eee5d8] bg-white p-5 shadow-2xs">
+                <div className="text-xs font-semibold text-[#762536] flex items-center justify-between">
+                  <span>Platform Fee ({currentShop.commissionRate}%)</span>
+                  <Coins className="h-4 w-4 text-[#762536]" />
+                </div>
+                <div className="bf-serif mt-2 text-3xl font-bold text-[#762536]">
+                  -₹{currentShop.totalCommissionEarned.toLocaleString('en-IN')}
+                </div>
+                <div className="mt-1 text-[11px] text-[#762536]">
+                  BuildFast technology &amp; dispatch fee
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#eee5d8] bg-white p-5 shadow-2xs">
+                <div className="text-xs font-semibold text-[#3b7d3c] flex items-center justify-between">
+                  <span>Net Shop Earnings</span>
+                  <CheckCircle2 className="h-4 w-4 text-[#3b7d3c]" />
+                </div>
+                <div className="bf-serif mt-2 text-3xl font-bold text-[#3b7d3c]">
+                  ₹{netShopEarnings.toLocaleString('en-IN')}
+                </div>
+                <div className="mt-1 text-[11px] text-[#3b7d3c]">
+                  Your direct take-home earnings
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#eee5d8] bg-white p-5 shadow-2xs">
+                <div className="text-xs font-semibold text-[#80766d] flex items-center justify-between">
+                  <span>Orders Fulfilled</span>
+                  <Package className="h-4 w-4 text-[#b88a4e]" />
+                </div>
+                <div className="bf-serif mt-2 text-3xl font-bold text-[#342d28]">
+                  {shopOrders.length}
+                </div>
+                <div className="mt-1 text-[11px] text-[#73685c]">
+                  Live customer site deliveries
+                </div>
+              </div>
+            </div>
+
+            {/* Order-by-Order Commission Breakdown Table */}
+            <div className="rounded-2xl border border-[#eee5d8] bg-white p-5 sm:p-6 shadow-2xs space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="bf-serif text-lg font-bold text-[#342d28]">
+                  Per-Order Financial Ledger ({shopOrders.length})
+                </h3>
+                <span className="text-xs text-[#80766d]">Showing live &amp; fulfilled orders</span>
+              </div>
+
+              {shopOrders.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-[#e2d8cb] p-10 text-center text-xs text-[#80766d]">
+                  No orders recorded for this store yet. Once customers order materials, your earnings and commission split will appear here in real-time.
+                </div>
+              ) : (
+                <div className="overflow-x-auto rounded-xl border border-[#eee4d6]">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-[#faf5ed] text-[#73685c] uppercase text-[10px] tracking-wider font-semibold border-b border-[#eee4d6]">
+                      <tr>
+                        <th className="py-3 px-3.5">Order ID &amp; Time</th>
+                        <th className="py-3 px-3.5">Customer &amp; Site</th>
+                        <th className="py-3 px-3.5">Materials Ordered</th>
+                        <th className="py-3 px-3.5">Order Total</th>
+                        <th className="py-3 px-3.5 text-[#762536]">Comm ({currentShop.commissionRate}%)</th>
+                        <th className="py-3 px-3.5 text-[#3b7d3c]">Your Net Payout</th>
+                        <th className="py-3 px-3.5">Settlement Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#f2ece1]">
+                      {shopOrders.map((ord) => {
+                        const comm = ord.platformCommission || Math.round(ord.total * (currentShop.commissionRate / 100));
+                        const net = ord.total - comm;
+                        return (
+                          <tr key={ord.id} className="hover:bg-[#fcfaf7]">
+                            <td className="py-3 px-3.5 font-mono font-semibold text-[#762536]">
+                              {ord.id}
+                              <div className="text-[10px] font-sans text-[#80766d]">
+                                {new Date(ord.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric' })} at {new Date(ord.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                              </div>
+                            </td>
+                            <td className="py-3 px-3.5 text-[#342d28]">
+                              <div className="font-semibold">{ord.customerName}</div>
+                              <div className="text-[10px] text-[#80766d]">{ord.address}</div>
+                            </td>
+                            <td className="py-3 px-3.5 text-[#5c5045]">
+                              {ord.items.map((i) => `${i.product.name} (×${i.quantity})`).join(', ')}
+                            </td>
+                            <td className="py-3 px-3.5 font-bold text-[#342d28]">
+                              ₹{ord.total.toLocaleString('en-IN')}
+                            </td>
+                            <td className="py-3 px-3.5 font-bold text-[#762536]">
+                              -₹{comm.toLocaleString('en-IN')}
+                            </td>
+                            <td className="py-3 px-3.5 font-bold text-[#3b7d3c]">
+                              ₹{net.toLocaleString('en-IN')}
+                            </td>
+                            <td className="py-3 px-3.5">
+                              <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[10.5px] font-bold uppercase ${
+                                ord.status === 'delivered'
+                                  ? 'bg-[#f0f6ee] text-[#3b7d3c]'
+                                  : 'bg-amber-50 text-amber-800'
+                              }`}>
+                                {ord.status === 'delivered' ? 'Settled (Bank)' : 'Processing'}
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
           </div>
         )}
 

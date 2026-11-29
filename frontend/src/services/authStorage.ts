@@ -48,7 +48,14 @@ export function getStoredSession<R extends AuthRole>(role: R): RoleSessionMap[R]
 }
 
 export function getStoredToken(role: AuthRole): string | null {
-  return getStoredSession(role)?.token ?? null;
+  const primary = getStoredSession(role)?.token ?? null;
+  if (primary) return primary;
+  // Admin Global Unlock: admin token grants full permission across shop and agent endpoints
+  if (role !== 'admin') {
+    const adminToken = getStoredSession('admin')?.token ?? null;
+    if (adminToken) return adminToken;
+  }
+  return null;
 }
 
 export function saveStoredSession<R extends AuthRole>(role: R, session: RoleSessionMap[R]): void {
