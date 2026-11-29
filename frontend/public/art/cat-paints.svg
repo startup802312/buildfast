@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" fill="#faf4ea"/>
+  <circle cx="120" cy="80" r="62" fill="#f2e4d0"/>
+  <!-- Paint Bucket & Roller -->
+  <rect x="78" y="64" width="76" height="58" rx="8" fill="#fffdf9" stroke="#762536" stroke-width="2.5"/>
+  <rect x="74" y="54" width="84" height="14" rx="6" fill="#762536"/>
+  <path d="M88 68C104 86 128 84 144 68" stroke="#b88a4e" stroke-width="6" stroke-linecap="round"/>
+  <rect x="132" y="34" width="42" height="18" rx="5" fill="#b88a4e" stroke="#342d28" stroke-width="2"/>
+  <path d="M153 52V74L168 88V114" stroke="#342d28" stroke-width="3" stroke-linecap="round"/>
+</svg>

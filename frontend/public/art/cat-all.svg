@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" fill="#faf4ea"/>
+  <circle cx="120" cy="80" r="62" fill="#f1e1ca"/>
+  <!-- Architectural Site Grid -->
+  <rect x="64" y="54" width="52" height="52" rx="8" fill="#762536"/>
+  <rect x="124" y="54" width="52" height="24" rx="6" fill="#b88a4e"/>
+  <rect x="124" y="84" width="52" height="22" rx="6" fill="#fffdf9" stroke="#762536" stroke-width="2"/>
+  <path d="M80 78L92 64L104 78V94H80V78Z" fill="#fffdf9"/>
+</svg>

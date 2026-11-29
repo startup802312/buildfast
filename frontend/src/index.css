@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffdf9;
+  --foreground: #342d28;
+  --bf-ivory: #fcfaf6;
+  --bf-paper: #fffdf9;
+  --bf-cream: #faf5ed;
+  --bf-gold: #b88a4e;
+  --bf-gold-dark: #987047;
+  --bf-gold-light: #e9d7b9;
+  --bf-wine: #762536;
+  --bf-wine-dark: #61202e;
+  --bf-ink: #342d28;
+  --bf-muted: #80766d;
+  --bf-border: #eee7dd;
+  --bf-serif: Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+.bf-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .bf-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bf-container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .bf-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+.bf-serif {
+  font-family: var(--bf-serif);
+}
+
+.bf-section-title {
+  color: var(--bf-ink);
+  font-family: var(--bf-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.bf-eyebrow {
+  color: var(--bf-gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+button:not(:disabled),
+a,
+select:not(:disabled),
+label,
+[role="button"]:not([aria-disabled="true"]),
+.cursor-pointer {
+  cursor: pointer;
+}
+
+:disabled,
+button:disabled {
+  cursor: not-allowed !important;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #b88a4e;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(184, 138, 78, 0.16);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+textarea:focus,
+select:focus {
+  border-color: #b88a4e !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(184, 138, 78, 0.18) !important;
+}
+
+.btn-primary-cta {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease;
+}
+.btn-primary-cta:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(118, 37, 54, 0.22);
+}
+.btn-primary-cta:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-secondary-subtle {
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.btn-secondary-subtle:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #b88a4e;
+  box-shadow: 0 4px 12px rgba(52, 45, 40, 0.05);
+}
+
+.bf-card-hover {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
+}
+.bf-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(52, 45, 40, 0.1);
+  border-color: rgba(184, 138, 78, 0.55);
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.bf-skeleton {
+  background: linear-gradient(90deg, #f4eee5 25%, #fdfbf7 50%, #f4eee5 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s infinite ease-in-out;
+}
+
+/* Preserve Leaflet tile dimensions against Tailwind Preflight img { max-width: 100% } */
+.leaflet-container img,
+.leaflet-container .leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+}
+.leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "buildfast",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BuildFast - 1-Hour Construction Materials Delivery Platform",
+  "scripts": {
+    "build": "npm --prefix frontend install --include=dev && npm --prefix frontend run build && npm --prefix backend install --include=dev && npm --prefix backend run build",
+    "start": "npm --prefix backend start"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

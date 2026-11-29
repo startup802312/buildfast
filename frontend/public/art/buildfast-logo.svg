@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 68" fill="none">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4a96a" />
+      <stop offset="100%" stop-color="#a77a43" />
+    </linearGradient>
+    <linearGradient id="wineGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b2d41" />
+      <stop offset="100%" stop-color="#61202e" />
+    </linearGradient>
+  </defs>
+  <!-- Ornamental Architectural Crest + Cart Mark -->
+  <rect x="4" y="8" width="52" height="52" rx="14" fill="#faf5ed" stroke="#e5d6c1" stroke-width="1.5"/>
+  <!-- Crane & Arch motif -->
+  <path d="M16 44V22L30 14L44 22V44" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 44H48" stroke="#762536" stroke-width="2" stroke-linecap="round"/>
+  <!-- Express Cart / Cube inside arch -->
+  <rect x="22" y="27" width="16" height="12" rx="2.5" fill="url(#wineGrad)"/>
+  <path d="M22 33H38M30 27V39" stroke="#f6e7cf" stroke-width="1.3"/>
+  <path d="M31 19L27 24H32L29 28" stroke="#b88a4e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wordmark -->
+  <text x="66" y="36" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" letter-spacing="-0.6">
+    <tspan fill="#342d28">build</tspan><tspan fill="#b88a4e">fast</tspan>
+  </text>
+  <text x="67" y="51" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#80766d">
+    CLICK. ORDER. BUILD IN 60M.
+  </text>
+</svg>

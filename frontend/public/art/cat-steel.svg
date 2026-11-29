@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" fill="#faf4ea"/>
+  <circle cx="120" cy="80" r="62" fill="#f1e4d2"/>
+  <!-- TMT Steel Rebar Bundle -->
+  <g stroke-linecap="round">
+    <line x1="58" y1="112" x2="178" y2="42" stroke="#342d28" stroke-width="9"/>
+    <line x1="68" y1="122" x2="188" y2="52" stroke="#5d534a" stroke-width="9"/>
+    <line x1="78" y1="132" x2="198" y2="62" stroke="#762536" stroke-width="8"/>
+  </g>
+  <!-- Binding collar -->
+  <rect x="114" y="65" width="18" height="44" rx="4" transform="rotate(-30 114 65)" fill="#b88a4e" stroke="#fffdf9" stroke-width="2"/>
+</svg>

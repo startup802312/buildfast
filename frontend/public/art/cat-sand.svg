@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" fill="#faf4ea"/>
+  <circle cx="120" cy="80" r="62" fill="#f3e5cf"/>
+  <!-- River Sand Mound & Aggregate Stones -->
+  <path d="M46 118C72 68 106 50 124 50C142 50 172 72 194 118H46Z" fill="#d8a869" stroke="#987047" stroke-width="2"/>
+  <path d="M84 118C104 88 128 80 144 80C160 80 180 94 196 118H84Z" fill="#c79553"/>
+  <circle cx="94" cy="108" r="6" fill="#762536" opacity="0.8"/>
+  <circle cx="114" cy="96" r="5" fill="#342d28" opacity="0.55"/>
+  <circle cx="148" cy="106" r="7" fill="#fffdf9" stroke="#762536" stroke-width="1.5"/>
+</svg>

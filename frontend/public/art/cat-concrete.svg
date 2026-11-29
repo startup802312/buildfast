@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" fill="#faf4ea"/>
+  <circle cx="120" cy="80" r="62" fill="#efe2d0"/>
+  <!-- Mixer Drum & Pour -->
+  <ellipse cx="115" cy="76" rx="44" ry="30" transform="rotate(-14 115 76)" fill="#fffdf9" stroke="#762536" stroke-width="2.5"/>
+  <path d="M92 54L126 104M114 48L146 96" stroke="#b88a4e" stroke-width="3" stroke-linecap="round"/>
+  <rect x="64" y="108" width="112" height="16" rx="5" fill="#342d28"/>
+  <circle cx="84" cy="126" r="10" fill="#762536"/>
+  <circle cx="156" cy="126" r="10" fill="#762536"/>
+</svg>

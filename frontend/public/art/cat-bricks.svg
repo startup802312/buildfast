@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" fill="#faf4ea"/>
+  <circle cx="120" cy="80" r="62" fill="#f3e1cc"/>
+  <!-- Brick Masonry Wall -->
+  <rect x="60" y="96" width="54" height="24" rx="4" fill="#762536" stroke="#fffdf9" stroke-width="2"/>
+  <rect x="118" y="96" width="54" height="24" rx="4" fill="#8f2d41" stroke="#fffdf9" stroke-width="2"/>
+  <rect x="86" y="70" width="54" height="24" rx="4" fill="#b88a4e" stroke="#fffdf9" stroke-width="2"/>
+  <rect x="144" y="70" width="38" height="24" rx="4" fill="#9a374b" stroke="#fffdf9" stroke-width="2"/>
+  <rect x="64" y="44" width="54" height="24" rx="4" fill="#8f2d41" stroke="#fffdf9" stroke-width="2"/>
+  <rect x="122" y="44" width="50" height="24" rx="4" fill="#c79b5f" stroke="#fffdf9" stroke-width="2"/>
+</svg>

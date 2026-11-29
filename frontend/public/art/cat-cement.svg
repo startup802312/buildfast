@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" fill="#faf4ea"/>
+  <circle cx="120" cy="80" r="62" fill="#f1e2cc"/>
+  <!-- Stacked Cement Bags -->
+  <rect x="64" y="96" width="112" height="28" rx="8" fill="#d9c6ad" stroke="#762536" stroke-width="2"/>
+  <rect x="72" y="70" width="96" height="28" rx="8" fill="#e6d7c3" stroke="#762536" stroke-width="2"/>
+  <rect x="82" y="44" width="76" height="28" rx="8" fill="#fffdf9" stroke="#b88a4e" stroke-width="2"/>
+  <rect x="98" y="52" width="44" height="12" rx="4" fill="#762536"/>
+  <path d="M90 110H150M96 84H144" stroke="#b88a4e" stroke-width="2" stroke-linecap="round"/>
+</svg>

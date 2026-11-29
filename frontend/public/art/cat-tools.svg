@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" fill="#faf4ea"/>
+  <circle cx="120" cy="80" r="62" fill="#f2e3cf"/>
+  <!-- Rolled Tarpaulin & Tools -->
+  <rect x="66" y="64" width="108" height="44" rx="18" fill="#762536" stroke="#fffdf9" stroke-width="2"/>
+  <ellipse cx="164" cy="86" rx="14" ry="22" fill="#b88a4e" stroke="#fffdf9" stroke-width="2"/>
+  <ellipse cx="164" cy="86" rx="6" ry="10" fill="#342d28"/>
+  <path d="M88 64V108M124 64V108" stroke="#e9d7b9" stroke-width="2.5"/>
+</svg>

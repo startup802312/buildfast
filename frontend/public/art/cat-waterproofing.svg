@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" fill="#faf4ea"/>
+  <circle cx="120" cy="80" r="62" fill="#efe2ce"/>
+  <!-- Waterproof Shield & Drop -->
+  <path d="M120 34L164 52V84C164 110 144 128 120 136C96 128 76 110 76 84V52L120 34Z" fill="#fffdf9" stroke="#762536" stroke-width="3"/>
+  <path d="M120 58C120 58 102 80 102 94C102 104 110 112 120 112C130 112 138 104 138 94C138 80 120 58 120 58Z" fill="#b88a4e"/>
+</svg>

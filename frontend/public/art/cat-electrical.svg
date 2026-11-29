@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <rect width="240" height="160" fill="#faf4ea"/>
+  <circle cx="120" cy="80" r="62" fill="#f1e3cf"/>
+  <!-- Copper Coil + Lightning -->
+  <circle cx="120" cy="82" r="38" stroke="#b88a4e" stroke-width="10"/>
+  <circle cx="120" cy="82" r="26" stroke="#762536" stroke-width="5"/>
+  <path d="M126 52L108 82H122L114 110L136 78H121L126 52Z" fill="#762536" stroke="#fffdf9" stroke-width="2"/>
+</svg>
